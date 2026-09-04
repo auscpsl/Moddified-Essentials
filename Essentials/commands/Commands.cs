@@ -36,7 +36,7 @@ namespace Essentials.Commands
 
                 foreach (ICommand command in AllCommands)
                 {
-                   response += $"\n\n<color=yellow><b>- {command.Command} ({string.Join(", ", command.Aliases)})</b></color>\n<color=white>{command.Description}</color>";
+                    response += $"\n\n<color=yellow><b>- {command.Command} ({string.Join(", ", command.Aliases)})</b></color>\n<color=white>{command.Description}</color>";
                 }
                 return false;
             }

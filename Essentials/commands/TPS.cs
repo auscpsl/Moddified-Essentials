@@ -14,10 +14,9 @@ namespace Essentials.Commands
         public bool Execute(ArraySegment<string> arguments, ICommandSender sender, out string response)
         {
             var config = Plugins.Singleton.Config;
-            var lang = config.language;
+            var lang = config.Language;
             response = lang == "en" ? $"Server TPS: {Server.Tps}/{Server.MaxTps}" : $"TPS Сервера: {Server.Tps}/{Server.MaxTps}";
-            return false;
+            return true;
         }
     }
 }
-

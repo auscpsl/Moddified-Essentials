@@ -17,7 +17,7 @@ namespace Essentials.Commands
         public bool Execute(ArraySegment<string> arguments, ICommandSender sender, out string response)
         {
             var config = Plugins.Singleton.Config;
-            bool isEnglish = config.language == "en";
+            bool isEnglish = config.Language == "en";
             if (!sender.CheckPermission(PlayerPermissions.Effects))
             {
                 response = isEnglish ? "You don't have permission to use this command! (Permission name: Effects)" : "У вас нет разрешения на эту команду! (Название разрешения: Effects)";
@@ -43,9 +43,10 @@ namespace Essentials.Commands
                     return false;
             }
         }
+
         private IEnumerator<float> DiscoPlay()
         {
-            var colors = new Color[] { Color.red, Color.cyan, Color.black, Color.white, Color.green, Color.gray, Color.grey, Color.yellow, Color.magenta };
+            var colors = new[] { Color.red, Color.cyan, Color.black, Color.white, Color.green, Color.gray, Color.yellow, Color.magenta };
             while (true)
             {
                 foreach (var color in colors)

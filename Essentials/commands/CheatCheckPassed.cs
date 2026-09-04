@@ -4,11 +4,11 @@ using PlayerRoles;
 using RemoteAdmin;
 using System;
 
-namespace Essentials
+namespace Essentials.Commands
 {
-    internal class Cheatcheckpassed : ICommand
+    internal class CheatCheckPassed : ICommand
     {
-        public static Cheatcheckpassed Instance { get; } = new Cheatcheckpassed();
+        public static CheatCheckPassed Instance { get; } = new CheatCheckPassed();
         public string Command { get; } = "Cheatcheckpassed";
         public string[] Aliases { get; } = { "ccp" };
         public string Description { get; } = "Pass a cheatcheck";
@@ -16,7 +16,7 @@ namespace Essentials
         public bool Execute(ArraySegment<string> arguments, ICommandSender sender, out string response)
         {
             var config = Plugins.Singleton.Config;
-            bool isEnglish = config.language == "en";
+            bool isEnglish = config.Language == "en";
             if (!sender.CheckPermission(PlayerPermissions.Overwatch))
             {
                 response = isEnglish ? "You don't have permission to use this command! (Permission name: Overwatch)" : "У вас нет разрешения на эту команду! (Название разрешения: Overwatch)";
@@ -45,7 +45,7 @@ namespace Essentials
             }
             player.SetRole(RoleTypeId.Spectator);
             player.SendBroadcast(isEnglish ? "Cheat Check Pass" : "Проверка на читы пройдена", 5);
-            response = isEnglish ? "Player role changed to Spectator." : "Роль игрока изменена на Спектора.";
+            response = isEnglish ? "Player role changed to Spectator." : "Роль игрока изменена на Наблюдателя.";
             return true;
         }
     }

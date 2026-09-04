@@ -1,6 +1,7 @@
 ﻿using LabApi.Events.Arguments.Scp096Events;
 using LabApi.Events.Arguments.Scp173Events;
 using LabApi.Events.CustomHandlers;
+using PlayerRoles;
 
 namespace Essentials.Events
 {
@@ -8,15 +9,16 @@ namespace Essentials.Events
     {
         public override void OnScp173AddingObserver(Scp173AddingObserverEventArgs ev)
         {
-            if (ev.Target.Role == PlayerRoles.RoleTypeId.Tutorial)
+            if (ev.Target.Role == RoleTypeId.Tutorial)
             {
                 ev.IsAllowed = false;
             }
             base.OnScp173AddingObserver(ev);
         }
+
         public override void OnScp096AddingTarget(Scp096AddingTargetEventArgs ev)
         {
-            if (ev.Target.Role == PlayerRoles.RoleTypeId.Tutorial)
+            if (ev.Target.Role == RoleTypeId.Tutorial)
             {
                 ev.IsAllowed = false;
             }

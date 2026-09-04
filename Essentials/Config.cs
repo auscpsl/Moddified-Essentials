@@ -1,46 +1,45 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 
 namespace Essentials
 {
     internal class Config
     {
-        [Description("Active check version?")]
+        [Description("Check for a new plugin version on startup?")]
         public bool Check { get; set; } = true;
 
-        [Description("Godmode for tutorial?.")]
+        [Description("Enable godmode for players in the Tutorial role?")]
         public bool GodmodeTutorial { get; set; } = false;
 
-        [Description("Enable auto ff on Roundend? Not recomended for server the ff Enable?.")]
-        public bool autofftogle { get; set; } = false;
+        [Description("Automatically disable friendly fire on round end? Not recommended if your server already has friendly fire enabled.")]
+        public bool AutoFriendlyFireToggle { get; set; } = false;
 
-        [Description("Active BCreport?.")]
-        public bool bc_report { get; set; } = false;
-        [Description("Active Save Overwacth & Tag?")]
-        public bool save { get; set; } = false;
-        [Description("Active AntiSCP ( do not track 173 and 096 on Tutorial )?.")]
-        public bool antiscp { get; set; } = false;
-        [Description("Discord Webhook ( if URL =https://discord.com/api/webhooks/ADD_YOUR_URL, command don't work ).")]
-        public string discord_webhook { get; set; } = "https://discord.com/api/webhooks/ADD_YOUR_URL";
-        [Description("Discord Webhook's style ( embed and text ).")]
-        public string discord_webhook_style { get; set; } = "text";
+        [Description("Broadcast player reports to staff with the ranks listed below?")]
+        public bool BroadcastReportEnabled { get; set; } = false;
 
-        [Description("Active log autoban?")]
-        public bool log { get; set; } = false;
+        [Description("Save the Overwatch and hidden-tag state of players between rounds?")]
+        public bool SaveOverwatchTag { get; set; } = false;
 
-        [Description("URL for Log for autoban and warn")]
-        public string discord_webhook_autoban_warn { get; set; } = "https://discord.com/api/webhooks/ADD_YOUR_URL";
+        [Description("Enable AntiSCP (prevents 173 and 096 from targeting players in the Tutorial role)?")]
+        public bool AntiScp { get; set; } = false;
 
-        [Description("language ( en, ru )")]
-        public string language { get; set; } = "en";
-        [Description("Enter Visible name ranks for show BC report and other staff.")]
-        public List<string> Ranks { get; set; } = new List<string>()
-        {
-            "owner",
-            "admin",
-            "moderator"
-        };
-        [Description("Custom color for embed")]
-        public int color = 2031871;
+        [Description("Discord webhook URL used by the Log command (if left as the default placeholder, the command will not send anything).")]
+        public string DiscordWebhook { get; set; } = "https://discord.com/api/webhooks/ADD_YOUR_URL";
+
+        [Description("Discord webhook style (\"embed\" or \"text\").")]
+        public string DiscordWebhookStyle { get; set; } = "text";
+
+        [Description("Log bans and warns to Discord?")]
+        public bool LogAutobanEnabled { get; set; } = false;
+
+        [Description("Discord webhook URL used for ban and warn logs (if left as the default placeholder, nothing will be sent).")]
+        public string DiscordWebhookAutobanWarn { get; set; } = "https://discord.com/api/webhooks/ADD_YOUR_URL";
+
+        [Description("Plugin language (\"en\" or \"ru\").")]
+        public string Language { get; set; } = "en";
+
+        [Description("Custom embed color for Discord webhooks (decimal RGB value).")]
+        public int Color { get; set; } = 2031871;
+        [Description("Additional info for bans.")]
+        public string Add_Info_Ban { get; set; } = "<color=yellow>For an appeal, you can contact the Discord server in ServerInfo.</color>";
     }
 }

@@ -16,61 +16,68 @@ namespace Essentials.Events
             try
             {
                 var plugin = Plugins.Singleton;
-                if (File.ReadAllText(plugin.overwatch).Contains(ev.Player.UserId))
+
+                if (File.Exists(plugin.OverwatchSaveFile) && File.ReadAllText(plugin.OverwatchSaveFile).Contains(ev.Player.UserId))
                 {
                     ev.Player.SetRole(PlayerRoles.RoleTypeId.Overwatch);
                 }
-                if (File.ReadAllText(plugin.tag).Contains(ev.Player.UserId))
+
+                if (File.Exists(plugin.TagSaveFile) && File.ReadAllText(plugin.TagSaveFile).Contains(ev.Player.UserId))
                 {
                     ev.Player.ReferenceHub.serverRoles.TryHideTag();
                 }
             }
             catch (Exception e)
             {
-                Logger.Debug(e.Message);
+                Logger.Debug($"Failed to restore saved Overwatch/tag state: {e.Message}");
             }
             base.OnPlayerJoined(ev);
         }
+
         public override void OnServerRoundEnded(RoundEndedEventArgs ev)
         {
             try
             {
                 var plugin = Plugins.Singleton;
-                var hidetagFilePath = plugin.tag;
-                var hidetagList = new HashSet<string>(File.ReadAllLines(hidetagFilePath));
+                var hideTagFilePath = plugin.TagSaveFile;
+                var hideTagList = File.Exists(hideTagFilePath) ? new HashSet<string>(File.ReadAllLines(hideTagFilePath)) : new HashSet<string>();
+
                 foreach (var player in Player.List)
                 {
                     var userId = player.UserId;
-                    if (player.ReferenceHub.serverRoles.HasBadgeHidden == true)
-                        hidetagList.Add(userId);
+                    if (player.ReferenceHub.serverRoles.HasBadgeHidden)
+                        hideTagList.Add(userId);
                     else
-                        hidetagList.Remove(userId);
-
+                        hideTagList.Remove(userId);
                 }
-                File.WriteAllLines(hidetagFilePath, hidetagList);
+
+                File.WriteAllLines(hideTagFilePath, hideTagList);
             }
             catch (Exception e)
             {
-                Logger.Debug(e.Message);
+                Logger.Debug($"Failed to save hidden-tag state: {e.Message}");
             }
             base.OnServerRoundEnded(ev);
         }
+
         public override void OnPlayerChangedRole(PlayerChangedRoleEventArgs ev)
         {
             try
             {
                 var plugin = Plugins.Singleton;
-                var overwatchFilePath = plugin.overwatch;
-                var overwatchList = new HashSet<string>(File.ReadAllLines(overwatchFilePath));
+                var overwatchFilePath = plugin.OverwatchSaveFile;
+                var overwatchList = File.Exists(overwatchFilePath) ? new HashSet<string>(File.ReadAllLines(overwatchFilePath)) : new HashSet<string>();
+
                 if (ev.Player.IsOverwatchEnabled)
                     overwatchList.Add(ev.Player.UserId);
                 else
                     overwatchList.Remove(ev.Player.UserId);
+
                 File.WriteAllLines(overwatchFilePath, overwatchList);
             }
             catch (Exception e)
             {
-                Logger.Debug(e.Message);
+                Logger.Debug($"Failed to save Overwatch state: {e.Message}");
             }
             base.OnPlayerChangedRole(ev);
         }

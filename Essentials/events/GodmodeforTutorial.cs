@@ -4,16 +4,11 @@ using LabApi.Events.Arguments.PlayerEvents;
 
 namespace Essentials.Events
 {
-    internal class GodmodeforTutorial : CustomEventsHandler
+    internal class GodmodeForTutorial : CustomEventsHandler
     {
         public override void OnPlayerChangedRole(PlayerChangedRoleEventArgs ev)
         {
-            if (ev.NewRole.RoleTypeId == RoleTypeId.Tutorial)
-            {
-                ev.Player.IsGodModeEnabled = true;
-            }
-            else
-                ev.Player.IsGodModeEnabled = false;
+            ev.Player.IsGodModeEnabled = ev.NewRole.RoleTypeId == RoleTypeId.Tutorial;
             base.OnPlayerChangedRole(ev);
         }
     }

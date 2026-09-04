@@ -15,7 +15,7 @@ namespace Essentials.Commands
         public bool Execute(ArraySegment<string> arguments, ICommandSender sender, out string response)
         {
             var config = Plugins.Singleton.Config;
-            string lang = config.language;
+            string lang = config.Language;
 
             if (!sender.CheckPermission(PlayerPermissions.Effects))
             {

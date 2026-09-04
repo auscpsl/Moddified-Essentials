@@ -9,48 +9,34 @@ namespace Essentials.Events
     {
         public override void OnPlayerReportedPlayer(PlayerReportedPlayerEventArgs ev)
         {
-            var config = Plugins.Singleton.Config;
-            if (ev.Player == null || ev.Target == null)
-            {
-                Logger.Debug("One or both players are null");
-                return;
-            }
-
-            string message = config.language == "en" ? $"<color=red>{ev.Player.Nickname}</color> <color=yellow>reported</color> <color=red>{ev.Target.Nickname}</color> <color=yellow>for</color> <color=red>{ev.Reason}</color>" : $"<color=red>{ev.Player.Nickname}</color> <color=yellow>пожаловался на</color> <color=red>{ev.Target.Nickname}</color> <color=yellow>за</color> <color=red>{ev.Reason}</color>";
-            foreach (Player p in Player.List)
-            {
-                foreach (var t in config.Ranks)
-                {
-                    if (p.UserGroup.Name == t)
-                    {
-                        p.SendBroadcast(message, 9);
-                    }
-                }
-            }
+            BroadcastReport(ev.Player, ev.Target, ev.Reason);
             base.OnPlayerReportedPlayer(ev);
         }
 
         public override void OnPlayerReportedCheater(PlayerReportedCheaterEventArgs ev)
         {
-            var config = Plugins.Singleton.Config;
-            if (ev.Player == null || ev.Target == null)
+            BroadcastReport(ev.Player, ev.Target, ev.Reason);
+            base.OnPlayerReportedCheater(ev);
+        }
+
+        private static void BroadcastReport(Player reporter, Player target, string reason)
+        {
+            if (reporter == null || target == null)
             {
-                Logger.Debug("One or both players are null");
+                Logger.Debug("One or both players in the report are null.");
                 return;
             }
 
-            string message = config.language == "en" ? $"<color=red>{ev.Player.Nickname}</color> <color=yellow>reported</color> <color=red>{ev.Target.Nickname}</color> <color=yellow>for</color> <color=red>{ev.Reason}</color>" : $"<color=red>{ev.Player.Nickname}</color> <color=yellow>пожаловался на</color> <color=red>{ev.Target.Nickname}</color> <color=yellow>за</color> <color=red>{ev.Reason}</color>";
+            var config = Plugins.Singleton.Config;
+            string message = config.Language == "en" ? $"<color=red>{reporter.Nickname}</color> <color=yellow>reported</color> <color=red>{target.Nickname}</color> <color=yellow>for</color> <color=red>{reason}</color>" : $"<color=red>{reporter.Nickname}</color> <color=yellow>пожаловался на</color> <color=red>{target.Nickname}</color> <color=yellow>за</color> <color=red>{reason}</color>";
+
             foreach (Player p in Player.List)
             {
-                foreach (var t in config.Ranks)
+                if (PermissionsHandler.IsPermitted(p.ReferenceHub.serverRoles.Permissions, PlayerPermissions.AdminChat) == true)
                 {
-                    if (p.UserGroup.Name == t)
-                    {
-                        p.SendBroadcast(message, 9);
-                    }
+                    p.SendBroadcast(message, 9);
                 }
             }
-            base.OnPlayerReportedCheater(ev);
         }
     }
 }

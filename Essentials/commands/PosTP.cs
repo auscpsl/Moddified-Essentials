@@ -13,7 +13,7 @@ namespace Essentials.Commands
         public bool Execute(ArraySegment<string> arguments, ICommandSender sender, out string response)
         {
             var config = Plugins.Singleton.Config;
-            var lang = config.language;
+            var lang = config.Language;
             if (!sender.CheckPermission(PlayerPermissions.PlayersManagement))
             {
                 response = lang == "en" ? "You don't have permission to use this command! (Permission name: PlayersManagement)" : "У вас нет разрешения на эту команду! (Название разрешения: PlayersManagement)";

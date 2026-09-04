@@ -4,7 +4,7 @@ using PlayerRoles;
 using RemoteAdmin;
 using System;
 
-namespace Essentials
+namespace Essentials.Commands
 {
     internal class CheatCheck : ICommand
     {
@@ -16,13 +16,13 @@ namespace Essentials
         public bool Execute(ArraySegment<string> arguments, ICommandSender sender, out string response)
         {
             var config = Plugins.Singleton.Config;
-            bool isEnglish = config.language == "en";
+            bool isEnglish = config.Language == "en";
             if (!sender.CheckPermission(PlayerPermissions.Overwatch))
             {
                 response = isEnglish ? "You don't have permission to use this command! (Permission name: Overwatch)" : "У вас нет разрешения на эту команду! (Название разрешения: Overwatch)";
                 return false;
             }
-            if (!(sender is PlayerCommandSender playerSender))
+            if (!(sender is PlayerCommandSender))
             {
                 response = isEnglish ? "This command can only be used by players." : "Эта команда может использоваться только на игроках.";
                 return false;

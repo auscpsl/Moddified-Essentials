@@ -1,8 +1,7 @@
 ﻿using CommandSystem;
-using System;
-using System.Net.Http;
-using LabApi.Features.Console;
+using Essentials.Services;
 using LabApi.Features.Wrappers;
+using System;
 
 namespace Essentials.Commands
 {
@@ -16,46 +15,29 @@ namespace Essentials.Commands
         public bool Execute(ArraySegment<string> arguments, ICommandSender sender, out string response)
         {
             var config = Plugins.Singleton.Config;
-            if (!sender.CheckPermission(PlayerPermissions.Overwatch))
-            {
-                response = config.language == "en" ? "You don't have permission to use this command! (Permission name: Overwatch)" : "У вас нет разрешения на эту команду! (Название разрешения: Overwatch)";
-                return false;
-            }
-            string message = string.Join(" ", arguments);
-            var player = Player.Get(sender);
-            string user = player.Nickname;
+
             if (config == null)
             {
-                response = config.language == "en" ? "Config is null!" : "Config равен нулю!";
+                response = "Config is null!";
                 return true;
             }
-            try
+
+            bool isEnglish = config.Language == "en";
+
+            if (!sender.CheckPermission(PlayerPermissions.Overwatch))
             {
-                using (var httpClient = new HttpClient())
-                {
-                    var payload = new
-                    {
-                        content = config.discord_webhook_style == "text" ? message : null,
-                        username = user,
-                        embeds = config.discord_webhook_style == "embed" ? new[] { new { title = "Log", description = $"```{message}```", color = 2031871 } } : null
-                    };
-
-                    var jsonPayload = Newtonsoft.Json.JsonConvert.SerializeObject(payload);
-                    var httpContent = new StringContent(jsonPayload, System.Text.Encoding.UTF8, "application/json");
-                    var responseTask = httpClient.PostAsync(config.discord_webhook, httpContent);
-                    responseTask.Wait();
-
-                    response = responseTask.Result.IsSuccessStatusCode ? (config.language == "en" ? "Message sent!" : "Сообщение отправлено!") : (config.language == "en" ? "Failed to send message!" : "Не удалось отправить сообщение!");
-
-                    return true;
-                }
+                response = isEnglish ? "You don't have permission to use this command! (Permission name: Overwatch)" : "У вас нет разрешения на эту команду! (Название разрешения: Overwatch)";
+                return false;
             }
-            catch (Exception e)
-            {
-                Logger.Debug(e.Message);
-                response = config.language == "en" ? "An error occurred!" : "Произошла ошибка!";
-                return true;
-            }
+
+            string message = string.Join(" ", arguments);
+            var player = Player.Get(sender);
+            string user = player == null || string.IsNullOrEmpty(player.Nickname) ? "Console" : $"{player.Nickname} ({player.UserId}, {player.IpAddress}) ";
+
+            DiscordWebhookSender.SendFireAndForget(webhookUrl: config.DiscordWebhook, un: user, title: "Log", plainMessage: message, webhookStyle: config.DiscordWebhookStyle, embedColor: config.Color);
+
+            response = isEnglish ? "Message is being sent!" : "Сообщение отправляется!";
+            return true;
         }
     }
 }

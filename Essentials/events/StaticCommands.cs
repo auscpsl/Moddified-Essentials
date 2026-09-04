@@ -1,4 +1,4 @@
-﻿using Essentials.pathes;
+﻿using Essentials.Paths;
 using LabApi.Features.Wrappers;
 using System;
 using UnityEngine;
@@ -22,14 +22,15 @@ namespace Essentials.Events
             }
             catch (Exception e)
             {
-                Logger.Info($"Set Scale error: {e}");
+                Logger.Info($"Set Scale error: {e.Message}");
             }
         }
+
         public static void SetFakePlayerScale(Player target, Vector3 scale)
         {
             var original = target.ReferenceHub.transform.localScale;
 
-            if (target.ReferenceHub.transform.localScale == scale)
+            if (original == scale)
                 return;
 
             try
@@ -38,12 +39,14 @@ namespace Essentials.Events
 
                 foreach (Player plr in Player.List)
                     NetworkServerInvoker.InvokeSendSpawnMessage(target.ReferenceHub.networkIdentity, plr.Connection);
-
-                target.ReferenceHub.transform.localScale = original;
             }
             catch (Exception e)
             {
-                Logger.Info($"Set Scale error: {e}");
+                Logger.Info($"Set Scale error: {e.Message}");
+            }
+            finally
+            {
+                target.ReferenceHub.transform.localScale = original;
             }
         }
     }

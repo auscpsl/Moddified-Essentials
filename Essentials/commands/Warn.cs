@@ -1,10 +1,9 @@
 ﻿using CommandSystem;
-using RemoteAdmin;
+using Essentials.Events;
+using Essentials.Services;
+using LabApi.Features.Wrappers;
 using System;
 using System.Linq;
-using System.Net.Http;
-using Newtonsoft.Json;
-using LabApi.Features.Wrappers;
 
 namespace Essentials.Commands
 {
@@ -14,18 +13,19 @@ namespace Essentials.Commands
         public string Command => "Warn";
         public string[] Aliases => new[] { "W" };
         public string Description => "Warning User for breaking rules";
+
         public bool Execute(ArraySegment<string> arguments, ICommandSender sender, out string response)
         {
             var config = Plugins.Singleton.Config;
-            bool isEnglish = config.language == "en";
+            bool isEnglish = config.Language == "en";
             if (!sender.CheckPermission(PlayerPermissions.Overwatch))
             {
                 response = isEnglish ? "You don't have permission to use this command! (Permission name: Overwatch)" : "У вас нет разрешения на эту команду! (Название разрешения: Overwatch)";
                 return false;
             }
-            if (arguments.Count < 1)
+            if (arguments.Count < 2)
             {
-                response = isEnglish ? "Usage: PlayerID message" : "Используйте так: ID игрок сообщение";
+                response = isEnglish ? "Usage: Warn <PlayerID> <message>" : "Используйте так: Warn <ID игрока> <сообщение>";
                 return false;
             }
             if (!int.TryParse(arguments.At(0), out int playerId))
@@ -39,34 +39,21 @@ namespace Essentials.Commands
                 response = isEnglish ? $"No player found with ID: {playerId}" : $"Игрок с таким ID не найден: {playerId}";
                 return false;
             }
+
             string message = string.Join(" ", arguments.Skip(1));
-            var playerSender = sender as PlayerCommandSender;
-            string senderNickname = playerSender?.Nickname ?? "System";
+            var serverName = BanLog.CleanServerName(ServerConsole.ServerName);
+
+            var playerSender = Player.Get(sender);
+            string senderNickname = playerSender == null || string.IsNullOrEmpty(playerSender.Nickname) ? "Console" : $"{playerSender.Nickname} ({playerSender.UserId}, {playerSender.IpAddress}) ";
+
             player.SendBroadcast($"<color=red>{(isEnglish ? "You received a warn for " : "Вы получили предупреждение за ")}{message}</color>", 5);
-            string text = $"{player.Nickname}, {player.UserId}, {(isEnglish ? "received a warning for " : "получил предупреждение за ")}{message}";
-            var payload = new
-            {
-                content = config.discord_webhook_style == "text" ? text : null,
-                username = senderNickname,
-                embeds = config.discord_webhook_style == "embed" ? new[] { new { title = "Warn", description = $"```{text}```", color = 2031871 } } : null,
-            };
-            using (var httpClient = new HttpClient())
-            {
-                var jsonPayload = JsonConvert.SerializeObject(payload);
-                var httpContent = new StringContent(jsonPayload, System.Text.Encoding.UTF8, "application/json");
-                var responseTask = httpClient.PostAsync(config.discord_webhook_autoban_warn, httpContent);
-                responseTask.Wait();
-                if (responseTask.Result.IsSuccessStatusCode)
-                {
-                    response = isEnglish ? "Message sent!" : "Сообщение отправлено!";
-                    return true;
-                }
-                else
-                {
-                    response = isEnglish ? "Failed to send message." : "Не получилось отправить сообщение.";
-                    return false;
-                }
-            }
+
+            string logMessage = $"1. {serverName} \n 2. {player.Nickname}, {player.UserId}, {player.IpAddress} \n 3. {(isEnglish ? "received a warning for " : "получил предупреждение за ")}{message}";
+
+            DiscordWebhookSender.SendFireAndForget(webhookUrl: config.DiscordWebhookAutobanWarn, un: senderNickname, title: "Warn", plainMessage: logMessage, webhookStyle: config.DiscordWebhookStyle, embedColor: config.Color);
+
+            response = isEnglish ? "Warn issued!" : "Предупреждение выдано!";
+            return true;
         }
     }
 }
