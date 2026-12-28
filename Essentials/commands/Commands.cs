@@ -1,5 +1,4 @@
 ﻿using CommandSystem;
-using Essentials.commands;
 using System;
 
 namespace Essentials.Commands
@@ -20,7 +19,7 @@ namespace Essentials.Commands
                 RegisterCommand(Freeze.Instance);
                 RegisterCommand(UnFreeze.Instance);
                 RegisterCommand(Size.Instance);
-                RegisterCommand(Cheatcheckpassed.Instance);
+                RegisterCommand(CheatCheckPassed.Instance);
                 RegisterCommand(CheatCheck.Instance);
                 RegisterCommand(AdminLog.Instance);
                 RegisterCommand(Warn.Instance);

@@ -4,7 +4,7 @@ using LabApi.Events.Arguments.ServerEvents;
 
 namespace Essentials.Events
 {
-    internal class autoffroggle : CustomEventsHandler
+    internal class AutoFriendlyFireToggle : CustomEventsHandler
     {
         public override void OnServerRoundStarted()
         {

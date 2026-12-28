@@ -2,11 +2,11 @@
 using System.IO;
 using System;
 using Newtonsoft.Json.Linq;
-using System.Net.Http;
 using LabApi.Features.Console;
 using LabApi.Loader.Features.Plugins;
 using LabApi.Events.CustomHandlers;
 using Essentials.Events;
+using System.Net.Http;
 
 namespace Essentials
 {
@@ -31,6 +31,7 @@ namespace Essentials
         public readonly BanLog BanLog = new BanLog();
         public readonly BCreport BCreport = new BCreport();
         public readonly GodmodeForTutorial GodmodeForTutorial = new GodmodeForTutorial();
+        public readonly AntiHandCuffs AntiHandCuffs = new AntiHandCuffs();
         public readonly Hide Hide = new Hide();
         public readonly AntiSCPToggle AntiSCPToggle = new AntiSCPToggle();
 
@@ -47,7 +48,8 @@ namespace Essentials
             if (Config.LogAutobanEnabled) CustomHandlersManager.RegisterEventsHandler(BanLog);
             if (Config.SaveOverwatchTag) CustomHandlersManager.RegisterEventsHandler(Hide);
             if (Config.AntiScp) CustomHandlersManager.RegisterEventsHandler(AntiSCPToggle);
-            if (Config.Check) IsUpdateAvailable();
+            CustomHandlersManager.RegisterEventsHandler(AntiHandCuffs);
+            //if (Config.Check) IsUpdateAvailable();
             if (Config.SaveOverwatchTag) InitializeFiles();
         }
 
@@ -59,6 +61,7 @@ namespace Essentials
             if (Config.LogAutobanEnabled) CustomHandlersManager.UnregisterEventsHandler(BanLog);
             if (Config.SaveOverwatchTag) CustomHandlersManager.UnregisterEventsHandler(Hide);
             if (Config.AntiScp) CustomHandlersManager.UnregisterEventsHandler(AntiSCPToggle);
+            CustomHandlersManager.UnregisterEventsHandler(AntiHandCuffs);
         }
 
         private void InitializeFiles()
@@ -79,48 +82,48 @@ namespace Essentials
             }
         }
 
-        public static bool IsUpdateAvailable()
-        {
-            const string PluginVersion = "1.1.6";
-            const string RepositoryUrl = "https://api.github.com/repos/SCP-SLEssentials-Team/SCPSL-Essentials/releases";
+        //public static bool IsUpdateAvailable()
+        //{
+        //    const string PluginVersion = "1.1.6";
+        //    const string RepositoryUrl = "https://api.github.com/repos/SCP-SLEssentials-Team/SCPSL-Essentials/releases";
 
-            try
-            {
-                using HttpClient client = new HttpClient();
-                client.DefaultRequestHeaders.Add("User-Agent", "request");
-                HttpResponseMessage response = client.GetAsync(RepositoryUrl).GetAwaiter().GetResult();
-                if (!response.IsSuccessStatusCode)
-                {
-                    Logger.Info("Failed to fetch release information from GitHub.");
-                    return false;
-                }
+        //    try
+        //    {
+        //        using HttpClient client = new HttpClient();
+        //        client.DefaultRequestHeaders.Add("User-Agent", "request");
+        //        HttpResponseMessage response = client.GetAsync(RepositoryUrl).GetAwaiter().GetResult();
+        //        if (!response.IsSuccessStatusCode)
+        //        {
+        //            Logger.Info("Failed to fetch release information from GitHub.");
+        //            return false;
+        //        }
 
-                string json = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
-                JArray releases = JArray.Parse(json);
+        //        string json = response.Content.ReadAsStringAsync().GetAwaiter().GetResult();
+        //        JArray releases = JArray.Parse(json);
 
-                foreach (JObject release in releases)
-                {
-                    if (release["prerelease"] != null && (bool)release["prerelease"])
-                    {
-                        continue;
-                    }
+        //        foreach (JObject release in releases)
+        //        {
+        //            if (release["prerelease"] != null && (bool)release["prerelease"])
+        //            {
+        //                continue;
+        //            }
 
-                    string version = release["tag_name"]?.ToString();
-                    if (!string.IsNullOrEmpty(version) && string.CompareOrdinal(version, PluginVersion) > 0)
-                    {
-                        Logger.Info($"New version available: {version}");
-                        return true;
-                    }
-                }
+        //            string version = release["tag_name"]?.ToString();
+        //            if (!string.IsNullOrEmpty(version) && string.CompareOrdinal(version, PluginVersion) > 0)
+        //            {
+        //                Logger.Info($"New version available: {version}");
+        //                return true;
+        //            }
+        //        }
 
-                Logger.Info("Your version is up to date.");
-                return false;
-            }
-            catch (Exception e)
-            {
-                Logger.Info($"An error occurred while checking for updates: {e.Message}");
-                return false;
-            }
-        }
+        //        Logger.Info("Your version is up to date.");
+        //        return false;
+        //    }
+        //    catch (Exception e)
+        //    {
+        //        Logger.Info($"An error occurred while checking for updates: {e.Message}");
+        //        return false;
+        //    }
+        //}
     }
 }
