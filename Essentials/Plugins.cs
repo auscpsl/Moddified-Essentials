@@ -24,7 +24,7 @@ namespace Essentials
 
         public override Version Version => new Version(1, 1, 6);
 
-        public override Version RequiredApiVersion => new Version(1, 0, 0);
+        public override Version RequiredApiVersion => LabApi.Features.LabApiProperties.CurrentVersion;
         public readonly AutoFriendlyFireToggle AutoFriendlyFireToggle = new AutoFriendlyFireToggle();
         public readonly BanLog BanLog = new BanLog();
         public readonly BCreport BCreport = new BCreport();
