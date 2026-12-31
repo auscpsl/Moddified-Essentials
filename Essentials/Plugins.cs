@@ -1,12 +1,10 @@
 ﻿using HarmonyLib;
 using System.IO;
 using System;
-using Newtonsoft.Json.Linq;
 using LabApi.Features.Console;
 using LabApi.Loader.Features.Plugins;
 using LabApi.Events.CustomHandlers;
 using Essentials.Events;
-using System.Net.Http;
 
 namespace Essentials
 {

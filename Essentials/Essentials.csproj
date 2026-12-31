@@ -39,37 +39,41 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="0Harmony">
-      <HintPath>E:\Unknowns\AlternateUniverse2\DLLS\0Harmony.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Assembly-CSharp">
-      <HintPath>E:\Unknowns\AlternateUniverse2\DLLS\Assembly-CSharp.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Assembly-CSharp-firstpass">
-      <HintPath>E:\Unknowns\AlternateUniverse2\DLLS\Assembly-CSharp-firstpass.dll</HintPath>
+      <HintPath>..\DLLS\0Harmony.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="CommandSystem.Core">
-      <HintPath>E:\Unknowns\AlternateUniverse2\DLLS\CommandSystem.Core.dll</HintPath>
+      <HintPath>..\DLLS\CommandSystem.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="DigitalDust">
+      <HintPath>..\DLLS\DigitalDust.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="LabApi">
-      <HintPath>E:\Unknowns\AlternateUniverse2\DLLS\LabApi.dll</HintPath>
+      <HintPath>..\DLLS\LabApi.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Mirror">
-      <HintPath>E:\Unknowns\AlternateUniverse2\DLLS\Mirror.dll</HintPath>
+      <HintPath>..\DLLS\Mirror.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Newtonsoft.Json">
-      <HintPath>E:\Unknowns\AlternateUniverse2\DLLS\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Northwood.SCPSL">
+      <HintPath>..\DLLS\Northwood.SCPSL.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.Net.Http" />
+    <Reference Include="System">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Net.Http">
+      <Private>False</Private>
+    </Reference>
     <Reference Include="UnityEngine.CoreModule">
-      <HintPath>E:\Unknowns\AlternateUniverse2\DLLS\UnityEngine.CoreModule.dll</HintPath>
+      <HintPath>..\DLLS\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Utf8Json">
+      <HintPath>..\DLLS\Utf8Json.dll</HintPath>
       <Private>False</Private>
     </Reference>
   </ItemGroup>

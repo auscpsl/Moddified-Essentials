@@ -2,7 +2,6 @@
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
-using Newtonsoft.Json;
 using LabApi.Features.Console;
 
 namespace Essentials.Services
@@ -28,7 +27,7 @@ namespace Essentials.Services
                     embeds = webhookStyle == "embed" ? new[] { new { title, description = $"```{plainMessage}```", color = embedColor } } : null
                 };
 
-                string json = JsonConvert.SerializeObject(payload);
+                string json = Utf8Json.JsonSerializer.ToJsonString(payload);
                 using (var httpContent = new StringContent(json, Encoding.UTF8, "application/json"))
                 {
                     HttpResponseMessage response = await Client.PostAsync(webhookUrl, httpContent).ConfigureAwait(false);
